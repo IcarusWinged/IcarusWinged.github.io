@@ -58,8 +58,10 @@ footer{grid-column:1/-1;text-align:center;font-style:italic;color:var(--ash);pad
 .bio li{display:flex;align-items:center;gap:14px;border:0;padding:5px 0}
 .bio svg{width:28px;height:28px;flex:none;color:var(--blood)}
 @media(max-width:780px){.bio li{justify-content:center}}
-#crosses{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden}
-#crosses svg{position:absolute;fill:#a3161f}
+#crosses{position:fixed;top:0;bottom:0;left:64%;right:2%;z-index:0;pointer-events:none;overflow:hidden}
+#crosses svg{position:absolute;top:-40px;fill:#a3161f;animation:drift linear infinite}
+@keyframes drift{to{transform:translateY(calc(100vh + 80px))}}
+@media(max-width:780px){#crosses{left:2%}}
 h2::before,h2::after{content:"\2020";color:var(--blood);margin-right:10px}
 h2::after{margin:0 0 0 10px}
 #works a{display:block;position:relative;border:1px solid var(--blood);outline:1px solid var(--line);outline-offset:4px;background:#120b0c;padding:18px 20px;margin:8px 4px}
@@ -114,10 +116,11 @@ load();setInterval(()=>{if(!document.hidden)load()},600000);
 (()=>{const NS="http://www.w3.org/2000/svg";
 const d="M12 1l3 4-1.5 1.5V9H18l1.5-1.5 3.5 3.5-3.5 3.5L18 13h-4.5v17l1.5 1.5-3 4-3-4 1.5-1.5V13H6l-1.5 1.5L1 11l3.5-3.5L6 9h4.5V6.5L9 5z";
 const layer=document.createElement("div");layer.id="crosses";layer.setAttribute("aria-hidden","true");
-const cols=6,rows=5;
-for(let i=0;i<cols*rows;i++){const v=document.createElementNS(NS,"svg"),p=document.createElementNS(NS,"path");
+const N=10;
+for(let i=0;i<N;i++){const v=document.createElementNS(NS,"svg"),p=document.createElementNS(NS,"path");
 v.setAttribute("viewBox","0 0 24 36");p.setAttribute("d",d);v.append(p);
-const w=10+Math.random()*24;v.style.cssText="width:"+w+"px;left:"+((i%cols+.15+Math.random()*.7)*100/cols)+"%;top:"+((Math.floor(i/cols)+.15+Math.random()*.6)*100/rows)+"%;opacity:"+(.25+Math.random()*.4);const l=parseFloat(v.style.left),t=parseFloat(v.style.top);if(!(l>25&&l<50&&t>10&&t<45))layer.append(v)}
+const t=45+Math.random()*40;
+v.style.cssText="width:"+(9+Math.random()*11)+"px;left:"+((i*7%N+Math.random()*.6)*100/N)+"%;opacity:"+(.25+Math.random()*.3)+";animation-duration:"+t+"s;animation-delay:-"+((i+Math.random())*t/N)+"s";layer.append(v)}
 document.body.append(layer)})();
 </script>
 </body>
