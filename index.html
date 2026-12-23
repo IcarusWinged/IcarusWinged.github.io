@@ -74,7 +74,7 @@ footer{grid-column:1/-1;text-align:center;font-style:italic;color:var(--ash);pad
     </ul>
     <div class="rule" aria-hidden="true">&#10016;</div>
     <h2>Works</h2>
-    <ol id="works"><li><a href="https://github.com/IcarusWinged?tab=stars">See my starred projects</a></li></ol>
+    <ol id="works"><li><a href="https://github.com/IcarusWinged">See my pinned projects</a></li></ol>
     <a class="gh" href="https://github.com/IcarusWinged">GitHub</a>
   </main>
 </div>
@@ -87,16 +87,13 @@ function draw(t){x.clearRect(0,0,W,H);x.fillStyle="#e8e2d6";for(const s of stars
 addEventListener("resize",size);size();requestAnimationFrame(draw);
 </script>
 <script>
-// Works = my own repos that I have starred on GitHub.
+// pinned.json is written by the GitHub Actions workflow from your profile pins.
 function load(){
-fetch("https://api.github.com/users/IcarusWinged/starred?per_page=100",{cache:"no-cache"})
-.then(r=>{if(!r.ok)throw r.status;return r.json()})
-.then(rs=>{
-const items=rs.filter(r=>r.owner.login.toLowerCase()==="icaruswinged"&&!r.private).map(r=>{
-const li=document.createElement("li"),a=document.createElement("a");a.href=r.html_url;a.textContent=r.name;const c=document.createElement("small");c.textContent="\u2605 "+r.stargazers_count;a.append(c);li.append(a);return li});
-if(!items.length){const li=document.createElement("li"),a=document.createElement("a");a.href="https://github.com/IcarusWinged?tab=repositories";a.textContent="Nothing starred yet";li.append(a);items.push(li)}
-document.getElementById("works").replaceChildren(...items)})
-.catch(()=>{})}
+fetch("pinned.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(rs=>{
+if(!rs.length)return;
+document.getElementById("works").replaceChildren(...rs.map(r=>{
+const li=document.createElement("li"),a=document.createElement("a"),c=document.createElement("small");
+a.href=r.url;a.textContent=r.name;c.textContent="\u2605 "+r.stargazerCount;a.append(c);li.append(a);return li}))}).catch(()=>{})}
 load();setInterval(()=>{if(!document.hidden)load()},300000);
 </script>
 </body>

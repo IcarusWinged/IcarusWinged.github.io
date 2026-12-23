@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '17 * * * *'
 permissions:
   contents: read
   pages: write
@@ -19,6 +21,13 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: mkdir _site && cp index.html _site/
+      - name: Fetch pinned repos
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api graphql -f query='{user(login:"IcarusWinged"){pinnedItems(first:6,types:REPOSITORY){nodes{... on Repository{name url stargazerCount isPrivate}}}}}' \
+            --jq '[.data.user.pinnedItems.nodes[] | select(.isPrivate|not)]' > _site/pinned.json
+          echo "Pinned repos found: $(jq length _site/pinned.json)"
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
