@@ -49,7 +49,7 @@ h1{font-size:clamp(72px,10vw,160px)}
 @media(max-width:780px){.hero .soft{-webkit-mask:linear-gradient(transparent 66%,#000 86%);mask:linear-gradient(transparent 66%,#000 86%)}}
 
 .hero div::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;box-shadow:inset 0 0 140px 30px rgba(20,0,3,.75)}
-.hero::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.3}
+.hero::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.6;mix-blend-mode:overlay}
 li a small{margin-left:auto;font-size:16px;color:var(--ash)}
 li a::after{margin-left:0}
 #starred a{font-size:19px;padding:8px 2px}
@@ -58,10 +58,12 @@ footer{grid-column:1/-1;text-align:center;font-style:italic;color:var(--ash);pad
 .bio li{display:flex;align-items:center;gap:14px;border:0;padding:5px 0}
 .bio svg{width:28px;height:28px;flex:none;color:var(--blood)}
 @media(max-width:780px){.bio li{justify-content:center}}
-#crosses{position:fixed;top:0;bottom:0;left:64%;right:2%;z-index:0;pointer-events:none;overflow:hidden}
+main{position:relative;isolation:isolate;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+.gh{align-self:flex-start}
+#crosses{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
 #crosses svg{position:absolute;top:-40px;fill:#a3161f;animation:drift linear infinite}
-@keyframes drift{to{transform:translateY(calc(100vh + 80px))}}
-@media(max-width:780px){#crosses{left:2%}}
+@keyframes drift{to{top:100%}}
+@media(max-width:780px){.gh{align-self:center}}
 h2::before,h2::after{content:"\2020";color:var(--blood);margin-right:10px}
 h2::after{margin:0 0 0 10px}
 #works a{display:block;position:relative;border:1px solid var(--blood);outline:1px solid var(--line);outline-offset:4px;background:#120b0c;padding:18px 20px;margin:8px 4px}
@@ -121,7 +123,7 @@ for(let i=0;i<N;i++){const v=document.createElementNS(NS,"svg"),p=document.creat
 v.setAttribute("viewBox","0 0 24 36");p.setAttribute("d",d);v.append(p);
 const t=45+Math.random()*40;
 v.style.cssText="width:"+(9+Math.random()*11)+"px;left:"+((i*7%N+Math.random()*.6)*100/N)+"%;opacity:"+(.25+Math.random()*.3)+";animation-duration:"+t+"s;animation-delay:-"+((i+Math.random())*t/N)+"s";layer.append(v)}
-document.body.append(layer)})();
+document.querySelector("main").append(layer)})();
 </script>
 </body>
 </html>
