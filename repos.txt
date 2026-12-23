@@ -1,5 +1,3 @@
 # One repo per line, shown in this order. Lines starting with # are ignored.
 # Use "name" for your own repo, or "owner/name" for someone else's.
-MyTeto
-pixel-invaders
 Icarus-CLI

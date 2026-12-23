@@ -62,6 +62,11 @@ footer{grid-column:1/-1;text-align:center;font-style:italic;color:var(--ash);pad
 #crosses svg{position:absolute;fill:#a3161f}
 h2::before,h2::after{content:"\2020";color:var(--blood);margin-right:10px}
 h2::after{margin:0 0 0 10px}
+#works a{display:block;position:relative;border:1px solid var(--blood);outline:1px solid var(--line);outline-offset:4px;background:#120b0c;padding:18px 20px;margin:8px 4px}
+#works a::before,#works a::after{content:none}
+#works li{border:0}
+#works p{font-size:17px;color:var(--ash)}
+#works small{display:block;margin:6px 0 0;color:var(--bone)}
 </style>
 </head>
 <body>
@@ -78,7 +83,7 @@ h2::after{margin:0 0 0 10px}
     </ul>
     <div class="rule" aria-hidden="true">&#10016;</div>
     <h2>Works</h2>
-    <ol id="works"><li><a href="https://github.com/IcarusWinged/MyTeto">MyTeto</a></li><li><a href="https://github.com/IcarusWinged/pixel-invaders">pixel-invaders</a></li><li><a href="https://github.com/IcarusWinged/Icarus-CLI">Icarus-CLI</a></li></ol>
+    <ol id="works"><li><a href="https://github.com/IcarusWinged/Icarus-CLI">Icarus-CLI</a></li></ol>
     <a class="gh" href="https://github.com/IcarusWinged">GitHub</a>
   </main>
 </div>
@@ -100,7 +105,7 @@ document.getElementById("works").replaceChildren(...names.map(n=>{
 const full=n.includes("/")?n:"IcarusWinged/"+n;
 const li=document.createElement("li"),a=document.createElement("a");
 a.href="https://github.com/"+full;a.textContent=full.split("/")[1];li.append(a);
-fetch("https://api.github.com/repos/"+full).then(r=>r.ok?r.json():null).then(d=>{if(d){const c=document.createElement("small");c.textContent="\u2605 "+d.stargazers_count;a.append(c)}}).catch(()=>{});
+fetch("https://api.github.com/repos/"+full).then(r=>r.ok?r.json():null).then(d=>{if(d){const i=document.createElement("p");i.textContent=d.description||"";const c=document.createElement("small");c.textContent=(d.language?d.language+" \u00b7 ":"")+"\u2605 "+d.stargazers_count;a.append(i,c)}}).catch(()=>{});
 return li}))}).catch(()=>{})}
 load();setInterval(()=>{if(!document.hidden)load()},600000);
 </script>
