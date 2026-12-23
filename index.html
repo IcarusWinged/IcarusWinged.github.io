@@ -93,7 +93,7 @@ fetch("https://api.github.com/users/IcarusWinged/starred?per_page=100",{cache:"n
 .then(r=>{if(!r.ok)throw r.status;return r.json()})
 .then(rs=>{
 const items=rs.filter(r=>r.owner.login.toLowerCase()==="icaruswinged"&&!r.private).map(r=>{
-const li=document.createElement("li"),a=document.createElement("a");a.href=r.html_url;a.textContent=r.name;li.append(a);return li});
+const li=document.createElement("li"),a=document.createElement("a");a.href=r.html_url;a.textContent=r.name;const c=document.createElement("small");c.textContent="\u2605 "+r.stargazers_count;a.append(c);li.append(a);return li});
 if(!items.length){const li=document.createElement("li"),a=document.createElement("a");a.href="https://github.com/IcarusWinged?tab=repositories";a.textContent="Nothing starred yet";li.append(a);items.push(li)}
 document.getElementById("works").replaceChildren(...items)})
 .catch(()=>{})}
