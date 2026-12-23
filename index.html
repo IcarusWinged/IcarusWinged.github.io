@@ -78,7 +78,7 @@ h2::after{margin:0 0 0 10px}
     </ul>
     <div class="rule" aria-hidden="true">&#10016;</div>
     <h2>Works</h2>
-    <ol id="works"><li><a href="https://github.com/IcarusWinged">See my pinned projects</a></li></ol>
+    <ol id="works"><li><a href="https://github.com/IcarusWinged/MyTeto">MyTeto</a></li><li><a href="https://github.com/IcarusWinged/pixel-invaders">pixel-invaders</a></li><li><a href="https://github.com/IcarusWinged/Icarus-CLI">Icarus-CLI</a></li></ol>
     <a class="gh" href="https://github.com/IcarusWinged">GitHub</a>
   </main>
 </div>
@@ -91,14 +91,18 @@ function draw(t){x.clearRect(0,0,W,H);x.fillStyle="#e8e2d6";for(const s of stars
 addEventListener("resize",size);size();requestAnimationFrame(draw);
 </script>
 <script>
-// pinned.json is written by the GitHub Actions workflow from your profile pins.
+// The Works list comes from repos.txt. Edit that file to change it.
 function load(){
-fetch("pinned.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(rs=>{
-if(!rs.length)return;
-document.getElementById("works").replaceChildren(...rs.map(r=>{
-const li=document.createElement("li"),a=document.createElement("a"),c=document.createElement("small");
-a.href=r.url;a.textContent=r.name;c.textContent="\u2605 "+r.stargazerCount;a.append(c);li.append(a);return li}))}).catch(()=>{})}
-load();setInterval(()=>{if(!document.hidden)load()},300000);
+fetch("repos.txt",{cache:"no-store"}).then(r=>{if(!r.ok)throw r.status;return r.text()}).then(t=>{
+const names=t.split("\n").map(l=>l.trim()).filter(l=>l&&!l.startsWith("#"));
+if(!names.length)return;
+document.getElementById("works").replaceChildren(...names.map(n=>{
+const full=n.includes("/")?n:"IcarusWinged/"+n;
+const li=document.createElement("li"),a=document.createElement("a");
+a.href="https://github.com/"+full;a.textContent=full.split("/")[1];li.append(a);
+fetch("https://api.github.com/repos/"+full).then(r=>r.ok?r.json():null).then(d=>{if(d){const c=document.createElement("small");c.textContent="\u2605 "+d.stargazers_count;a.append(c)}}).catch(()=>{});
+return li}))}).catch(()=>{})}
+load();setInterval(()=>{if(!document.hidden)load()},600000);
 </script>
 <script>
 // Upright gothic crosses only: never rotated or flipped.
