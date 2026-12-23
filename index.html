@@ -74,11 +74,7 @@ footer{grid-column:1/-1;text-align:center;font-style:italic;color:var(--ash);pad
     </ul>
     <div class="rule" aria-hidden="true">&#10016;</div>
     <h2>Works</h2>
-    <ol>
-      <li><a href="https://github.com/IcarusWinged/MyTeto">MyTeto</a></li>
-      <li><a href="https://github.com/IcarusWinged/pixel-invaders">pixel-invaders</a></li>
-      <li><a href="https://github.com/IcarusWinged/Icarus-CLI">Icarus-CLI</a></li>
-    </ol>
+    <ol id="works"><li><a href="https://github.com/IcarusWinged?tab=stars">See my starred projects</a></li></ol>
     <a class="gh" href="https://github.com/IcarusWinged">GitHub</a>
   </main>
 </div>
@@ -89,6 +85,19 @@ function size(){const d=devicePixelRatio||1;W=innerWidth;H=innerHeight;c.width=W
 stars=Array.from({length:Math.round(W*H/6000)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.3+.4,p:Math.random()*6.3,v:Math.random()*1.5+.5}))}
 function draw(t){x.clearRect(0,0,W,H);x.fillStyle="#e8e2d6";for(const s of stars){x.globalAlpha=.55+.45*Math.sin(t/1000*s.v+s.p);x.beginPath();x.arc(s.x,(s.y+t*.004*s.r)%H,s.r,0,6.3);x.fill()}requestAnimationFrame(draw)}
 addEventListener("resize",size);size();requestAnimationFrame(draw);
+</script>
+<script>
+// Works = my own repos that I have starred on GitHub.
+function load(){
+fetch("https://api.github.com/users/IcarusWinged/starred?per_page=100",{cache:"no-cache"})
+.then(r=>{if(!r.ok)throw r.status;return r.json()})
+.then(rs=>{
+const items=rs.filter(r=>r.owner.login.toLowerCase()==="icaruswinged"&&!r.private).map(r=>{
+const li=document.createElement("li"),a=document.createElement("a");a.href=r.html_url;a.textContent=r.name;li.append(a);return li});
+if(!items.length){const li=document.createElement("li"),a=document.createElement("a");a.href="https://github.com/IcarusWinged?tab=repositories";a.textContent="Nothing starred yet";li.append(a);items.push(li)}
+document.getElementById("works").replaceChildren(...items)})
+.catch(()=>{})}
+load();setInterval(()=>{if(!document.hidden)load()},300000);
 </script>
 </body>
 </html>
