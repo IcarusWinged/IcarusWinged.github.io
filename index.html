@@ -58,6 +58,10 @@ footer{grid-column:1/-1;text-align:center;font-style:italic;color:var(--ash);pad
 .bio li{display:flex;align-items:center;gap:14px;border:0;padding:5px 0}
 .bio svg{width:28px;height:28px;flex:none;color:var(--blood)}
 @media(max-width:780px){.bio li{justify-content:center}}
+#crosses{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+#crosses svg{position:absolute;fill:#a3161f}
+h2::before,h2::after{content:"\2020";color:var(--blood);margin-right:10px}
+h2::after{margin:0 0 0 10px}
 </style>
 </head>
 <body>
@@ -95,6 +99,17 @@ document.getElementById("works").replaceChildren(...rs.map(r=>{
 const li=document.createElement("li"),a=document.createElement("a"),c=document.createElement("small");
 a.href=r.url;a.textContent=r.name;c.textContent="\u2605 "+r.stargazerCount;a.append(c);li.append(a);return li}))}).catch(()=>{})}
 load();setInterval(()=>{if(!document.hidden)load()},300000);
+</script>
+<script>
+// Upright gothic crosses only: never rotated or flipped.
+(()=>{const NS="http://www.w3.org/2000/svg";
+const d="M12 1l3 4-1.5 1.5V9H18l1.5-1.5 3.5 3.5-3.5 3.5L18 13h-4.5v17l1.5 1.5-3 4-3-4 1.5-1.5V13H6l-1.5 1.5L1 11l3.5-3.5L6 9h4.5V6.5L9 5z";
+const layer=document.createElement("div");layer.id="crosses";layer.setAttribute("aria-hidden","true");
+const cols=6,rows=5;
+for(let i=0;i<cols*rows;i++){const v=document.createElementNS(NS,"svg"),p=document.createElementNS(NS,"path");
+v.setAttribute("viewBox","0 0 24 36");p.setAttribute("d",d);v.append(p);
+const w=10+Math.random()*24;v.style.cssText="width:"+w+"px;left:"+((i%cols+.15+Math.random()*.7)*100/cols)+"%;top:"+((Math.floor(i/cols)+.15+Math.random()*.6)*100/rows)+"%;opacity:"+(.25+Math.random()*.4);const l=parseFloat(v.style.left),t=parseFloat(v.style.top);if(!(l>25&&l<50&&t>10&&t<45))layer.append(v)}
+document.body.append(layer)})();
 </script>
 </body>
 </html>
