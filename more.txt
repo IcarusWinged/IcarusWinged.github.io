@@ -1,0 +1,3 @@
+# Extra projects shown in the wing menu. One repo per line.
+MyTeto
+pixel-invaders
